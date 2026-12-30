@@ -1,12 +1,13 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Curling Clash — a complete curling game for the make.fun best-curling-game bounty.
+// You play Red against a Blue AI opponent over 2 ends on a top-down sheet: drag back and release
+// to throw (slingshot aim with a curl preview), set the curl with Q/E or the slider so the stone
+// bends as it slows, and sweep with Space or the SWEEP button to stretch the draw and hold the
+// line, brush trail and ice spray included. Stones collide elastically, so takeouts and raises
+// work; the HUD always shows the end, the score and who holds the hammer, and the house decides
+// each end. The game is plain static files under game/ (one index.html, no library, no network
+// request) that a desktop browser plays offline. This program (Node 22, standard library only)
+// hands it in: it copies game/ and screenshots/ beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads, with the vendored make.fun library.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -43,6 +44,8 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  const shotCount = readdirSync(join(out, 'screenshots')).filter((n) => !n.startsWith('.')).length;
+  console.log(`Curling Clash: dossier.json written with ${shotCount} screenshots`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
