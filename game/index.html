@@ -34,7 +34,7 @@ kbd{background:#fff;color:#17324d;border-radius:5px;padding:1px 7px;font-weight:
 <div id="msg">Drag back from the stone and release to throw. Aim for the button!</div>
 <p class="help"><b>Throw:</b> press near the red stone, drag back (slingshot) to set direction + power, release. The dotted line previews the curl.
 <b>Curl:</b> slider or <kbd>Q</kbd>/<kbd>E</kbd> — a curling stone bends late, as it slows. <b>Sweep:</b> hold <kbd>Space</kbd> or the SWEEP button while your stone slides: less friction, straighter line, extra metres.
-<b>Rules:</b> stones stopping short of the hog line are removed; knock Blue out of the house with a takeout, or guard your shot stone. Last stone of the end (the hammer) alternates.</p>
+<b>Rules:</b> stones stopping short of the hog line are removed; knock Blue out of the house with a takeout, or guard your shot stone. Last stone of the end (the hammer) alternates. Press <kbd>R</kbd> any time for a new match.</p>
 </div>
 <script>
 "use strict";
@@ -73,7 +73,8 @@ addEventListener('pointerup',()=>{sweeping=false;if(!drag)return;
 $('sweepBtn').addEventListener('pointerdown',e=>{e.preventDefault();sweeping=true});
 addEventListener('keydown',e=>{if(e.code==='Space'){sweeping=true;e.preventDefault()}
  if(e.key==='q'||e.key==='Q'){spinEl.value=Math.max(-100,+spinEl.value-10);spinLabel()}
- if(e.key==='e'||e.key==='E'){spinEl.value=Math.min(100,+spinEl.value+10);spinLabel()}});
+ if(e.key==='e'||e.key==='E'){spinEl.value=Math.min(100,+spinEl.value+10);spinLabel()}
+ if(e.key==='r'||e.key==='R')resetMatch()});
 addEventListener('keyup',e=>{if(e.code==='Space')sweeping=false});
 function launch(team,vx,vy,sp){trail=[];stones.push({x:START.x,y:START.y,vx,vy,team,spin:sp,moving:true,hit:false});
  thrown[team]++;state='slide';beep(team==='red'?520:390,.12,.06,'triangle');hud()}
